@@ -94,26 +94,13 @@
       gap: 0.25rem 1.25rem;
     }
 
-    /* scenario pathways: one history, many futures */
-    .fan {
-      display: block;
-      width: 100%;
-      height: clamp(64px, 12vw, 112px);
-      margin: 2.25rem 0 0.5rem;
-    }
-    .fan path {
-      fill: none;
-      stroke-width: 1.4;
-      vector-effect: non-scaling-stroke;
-      stroke-linecap: round;
-    }
-
     /* sections: heading in a left rail on wide screens */
     section {
       border-top: 1px solid var(--rule);
       padding: 1.75rem 0 0.5rem;
       margin-top: 1.5rem;
     }
+    header + section { margin-top: 2.5rem; }
     h2 {
       font-family: var(--display);
       font-weight: 600;
@@ -205,24 +192,9 @@
         <p class="links">
           <a href="mailto:yeeun@kaist.ac.kr">yeeun@kaist.ac.kr</a>
           <a href="https://www.linkedin.com/in/yen-shin-334992254/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="Yen_Shin_CV.pdf" target="_blank" rel="noopener noreferrer">CV</a>
         </p>
       </div>
     </div>
-    <svg class="fan" viewBox="0 0 1000 112" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <path d="M0 96 C 80 92, 170 76, 250 62" stroke="#14213d"/>
-      <path d="M250 62 C 420 68.5, 620 89.3, 1000 104.0" stroke="#2444c8"/>
-      <path d="M250 62 C 420 65.5, 620 83.1, 1000 94.4" stroke="#265ab3"/>
-      <path d="M250 62 C 420 62.5, 620 76.8, 1000 84.8" stroke="#286f9e"/>
-      <path d="M250 62 C 420 59.5, 620 70.6, 1000 75.2" stroke="#298589"/>
-      <path d="M250 62 C 420 56.5, 620 64.3, 1000 65.6" stroke="#4d8f6e"/>
-      <path d="M250 62 C 420 53.5, 620 58.1, 1000 56.0" stroke="#829350"/>
-      <path d="M250 62 C 420 50.5, 620 51.9, 1000 46.4" stroke="#b69732"/>
-      <path d="M250 62 C 420 47.5, 620 45.6, 1000 36.8" stroke="#d59120"/>
-      <path d="M250 62 C 420 44.5, 620 39.4, 1000 27.2" stroke="#cb7724"/>
-      <path d="M250 62 C 420 41.5, 620 33.1, 1000 17.6" stroke="#c05d29"/>
-      <path d="M250 62 C 420 38.5, 620 26.9, 1000 8.0" stroke="#b5432e"/>
-    </svg>
   </header>
 
   <section>
