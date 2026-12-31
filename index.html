@@ -8,167 +8,160 @@
         content="Yen Shin – climate action with machine learning, algorithmic fairness, and the social impacts of AI.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Noto+Sans+KR:wght@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400&display=swap" rel="stylesheet">
   <style>
     :root {
-      --ink: #14213d;
-      --body: #2b3550;
-      --muted: #65708a;
-      --rule: #dfe4ee;
-      --cobalt: #2444c8;
-      --paper: #ffffff;
-      --display: "Bricolage Grotesque", "Noto Sans KR", "Helvetica Neue", Arial, sans-serif;
-      --text: "Source Serif 4", "Noto Serif KR", Georgia, serif;
+      --ink: #111827;
+      --body: #374151;
+      --muted: #6b7280;
+      --rule: #e5e7eb;
+      --link: #1d4ed8;
     }
 
     * { box-sizing: border-box; }
 
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
     body {
       margin: 0;
-      background: var(--paper);
+      background: #ffffff;
       color: var(--body);
-      font-family: var(--text);
-      font-size: 1.0625rem;
-      line-height: 1.65;
+      font-family: "Inter", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
 
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px; }
+
     .container {
-      max-width: 54rem;
+      max-width: 56rem;
       margin: 0 auto;
-      padding: 3.5rem 1.5rem 4rem;
+      padding: 0 1.5rem 4rem;
     }
 
-    a {
-      color: var(--cobalt);
-      text-decoration: underline;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 0.18em;
-      text-decoration-color: rgba(36, 68, 200, 0.35);
-    }
-    a:hover { text-decoration-color: currentColor; }
-    a:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; border-radius: 2px; }
-
-    /* header */
-    .profile-header {
+    /* top bar */
+    nav {
       display: flex;
-      align-items: center;
-      gap: 2rem;
+      justify-content: flex-end;
+      gap: 1.5rem;
+      padding: 1.25rem 0;
+      font-size: 0.9rem;
     }
-    .profile-img {
-      width: clamp(96px, 20vw, 168px);
-      height: clamp(96px, 20vw, 168px);
+    nav a { color: var(--muted); }
+    nav a:hover { color: var(--ink); text-decoration: none; }
+
+    /* intro */
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 14rem;
+      gap: 3rem;
+      align-items: center;
+      padding: 1.5rem 0 1rem;
+    }
+    .intro img {
+      width: 100%;
+      aspect-ratio: 1;
       object-fit: cover;
       border-radius: 50%;
-      flex: 0 0 auto;
+      display: block;
     }
-    .profile-header > div { flex: 1 1 auto; min-width: 0; }
-    @media (max-width: 560px) {
-      .profile-header { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
-    }
-
     h1 {
-      font-family: var(--display);
-      font-weight: 700;
-      font-size: clamp(2.4rem, 7vw, 3.6rem);
-      line-height: 1.02;
+      font-size: 2.25rem;
+      font-weight: 600;
       letter-spacing: -0.02em;
+      line-height: 1.15;
       color: var(--ink);
-      margin: 0 0 0.75rem;
+      margin: 0 0 1rem;
     }
     h1 .ko {
+      font-size: 1.1rem;
       font-weight: 400;
-      font-size: 0.42em;
       letter-spacing: 0;
       color: var(--muted);
-      white-space: nowrap;
+      margin-left: 0.35rem;
     }
-    .tagline { margin: 0; color: var(--body); }
+    p { margin: 0 0 0.85rem; }
+    .contact { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 1.1rem 0 0; }
 
-    .links {
-      font-family: var(--display);
-      font-size: 0.95rem;
-      margin: 1rem 0 0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.25rem 1.25rem;
+    @media (max-width: 640px) {
+      .intro { grid-template-columns: 1fr; gap: 1.25rem; }
+      .intro img { width: 8.5rem; order: -1; }
     }
 
-    /* sections: heading in a left rail on wide screens */
-    section {
-      border-top: 1px solid var(--rule);
-      padding: 1.75rem 0 0.5rem;
-      margin-top: 1.5rem;
-    }
-    header + section { margin-top: 2.5rem; }
+    /* sections */
     h2 {
-      font-family: var(--display);
+      font-size: 1.3rem;
       font-weight: 600;
-      font-size: 1.05rem;
-      line-height: 1.65;
-      color: var(--cobalt);
-      margin: 0 0 0.6rem;
-    }
-    @media (min-width: 720px) {
-      section {
-        display: grid;
-        grid-template-columns: 9.5rem minmax(0, 1fr);
-        column-gap: 1.5rem;
-      }
-      h2 { margin: 0; }
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin: 2.75rem 0 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--rule);
+      scroll-margin-top: 1rem;
     }
 
-    p { margin: 0 0 0.9rem; }
-    .lead { font-size: 1.2rem; line-height: 1.55; color: var(--ink); }
-
-    ul { margin: 0; padding-left: 1.1rem; }
-    li { margin-bottom: 0.3rem; }
-    li::marker { color: #a9b2c7; }
-
-    /* dated rows: news, education */
-    .rows { list-style: none; padding: 0; }
+    /* dated rows: news, talks, education */
+    .rows { list-style: none; margin: 0; padding: 0; }
     .rows li {
       display: grid;
-      grid-template-columns: 5.5rem minmax(0, 1fr);
+      grid-template-columns: 6rem minmax(0, 1fr);
       column-gap: 1rem;
-      margin-bottom: 0.55rem;
+      padding: 0.3rem 0;
     }
-    .rows.wide li { grid-template-columns: 9.5rem minmax(0, 1fr); }
-    .when {
-      font-family: var(--display);
-      font-size: 0.9rem;
-      line-height: 1.95;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-    }
+    .rows.wide li { grid-template-columns: 10rem minmax(0, 1fr); }
+    .when { color: var(--muted); font-variant-numeric: tabular-nums; }
     @media (max-width: 480px) {
-      .rows li, .rows.wide li { grid-template-columns: 1fr; }
-      .when { line-height: 1.4; }
+      .rows li, .rows.wide li { grid-template-columns: 1fr; padding: 0.4rem 0; }
     }
 
     /* publications */
-    .pubs { list-style: none; padding: 0; }
-    .pubs li { margin-bottom: 1.25rem; }
+    .pubs { list-style: none; margin: 0; padding: 0; }
+    .pub {
+      display: grid;
+      grid-template-columns: 15rem minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+      padding: 1rem 0;
+    }
+    .pub + .pub { border-top: 1px solid var(--rule); }
+    .thumb {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 16 / 10;
+      padding: 0.5rem;
+      background: #ffffff;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+    }
+    .thumb img { max-width: 100%; max-height: 100%; display: block; }
     .pub-title {
       display: block;
-      font-family: var(--display);
+      font-size: 1rem;
       font-weight: 600;
-      font-size: 1.05rem;
-      line-height: 1.35;
+      line-height: 1.4;
       color: var(--ink);
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.3rem;
     }
-    a.pub-title { text-decoration-color: rgba(20, 33, 61, 0.25); }
-    a.pub-title:hover { color: var(--cobalt); }
-    .authors { display: block; font-size: 0.98rem; line-height: 1.5; }
-    .authors strong { color: var(--ink); }
-    .pub-venue { display: block; font-style: italic; color: var(--muted); font-size: 0.98rem; }
+    .authors strong { font-weight: 600; color: var(--ink); }
+    .venue { color: var(--muted); }
+    .venue em { color: var(--body); }
+    .pub p { margin: 0 0 0.2rem; }
+    .pub .summary { margin-top: 0.5rem; }
+    .pub-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin-top: 0.5rem; }
+    @media (max-width: 640px) {
+      .pub { grid-template-columns: 1fr; gap: 0.75rem; }
+      .thumb { max-width: 22rem; }
+    }
 
     footer {
-      border-top: 1px solid var(--rule);
-      margin-top: 2.5rem;
+      margin-top: 3rem;
       padding-top: 1rem;
-      font-family: var(--display);
+      border-top: 1px solid var(--rule);
       font-size: 0.85rem;
       color: var(--muted);
     }
@@ -177,87 +170,93 @@
 <body>
 <div class="container">
 
-  <header>
-    <div class="profile-header">
-      <img class="profile-img" src="assets/profile.jpeg" alt="Portrait of Yen Shin">
-      <div>
-        <h1>Yen Shin <span class="ko" lang="ko">신예은</span></h1>
-        <p class="tagline">
-          I am an M.S. student in the School of Computing at
-          <a href="https://www.kaist.ac.kr/" target="_blank" rel="noopener noreferrer">KAIST</a>,
-          advised by
-          <a href="https://aliceoh9.github.io/" target="_blank" rel="noopener noreferrer">Prof. Alice Oh</a>.
-          I received my B.S. in Computer Science and in Science and Technology Policy from KAIST.
-        </p>
-        <p class="links">
-          <a href="mailto:yeeun@kaist.ac.kr">yeeun@kaist.ac.kr</a>
-          <a href="https://www.linkedin.com/in/yen-shin-334992254/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        </p>
-      </div>
-    </div>
-  </header>
+  <nav aria-label="Sections">
+    <a href="#news">News</a>
+    <a href="#publications">Publications</a>
+    <a href="#talks">Talks</a>
+  </nav>
 
-  <section>
-    <h2>Research</h2>
+  <header class="intro">
     <div>
-      <p class="lead">
+      <h1>Yen Shin <span class="ko" lang="ko">신예은</span></h1>
+      <p>
+        I am an M.S. student in the School of Computing at
+        <a href="https://www.kaist.ac.kr/" target="_blank" rel="noopener noreferrer">KAIST</a>,
+        advised by
+        <a href="https://aliceoh9.github.io/" target="_blank" rel="noopener noreferrer">Prof. Alice Oh</a>.
+        I received my B.S. in Computer Science and in Science and Technology Policy from KAIST.
+      </p>
+      <p>
         I am interested in climate action with machine learning and the social impacts of AI.
         I like questions such as: How can ML help us evaluate environmental and climate policies?
         Who is left out or harmed when LLMs are trained and deployed the way they are today?
       </p>
-      <ul>
-        <li>Using ML models to emulate and extend integrated assessment models (IAMs) for climate policy.</li>
-        <li>Algorithmic fairness of LLMs, especially for marginalized groups.</li>
-        <li>Linking technical ML work with policy, governance, and human rights perspectives.</li>
-      </ul>
+      <p class="contact">
+        <a href="mailto:yeeun@kaist.ac.kr">Email</a>
+        <a href="https://www.linkedin.com/in/yen-shin-334992254/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/YenShin1891" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
     </div>
-  </section>
+    <img src="assets/profile.jpeg" alt="Portrait of Yen Shin">
+  </header>
 
-  <section>
-    <h2>News</h2>
-    <ul class="rows">
-      <li><span class="when">Dec 2026</span><span><em>ML-IAM v1.0</em> published in <em>Geoscientific Model Development</em>.</span></li>
-      <li><span class="when">Nov 2026</span><span>Gave an oral talk on ML-IAM at the 19th IAMC Annual Meeting in Athens.</span></li>
-      <li><span class="when">Jun 2026</span><span>Gave an oral talk on ML-IAM at the Korean Society of Climate Change Research conference (KCP special session).</span></li>
-      <li><span class="when">Mar 2026</span><span>Started my M.S. in the School of Computing at KAIST, advised by Prof. Alice Oh.</span></li>
-      <li><span class="when">Nov 2025</span><span>Harmful suicide content detection paper accepted at <em>JMIR Medical Informatics</em>.</span></li>
-      <li><span class="when">Sep 2025</span><span><em>ML-IAM</em> accepted to the Tackling Climate Change with Machine Learning workshop at NeurIPS 2025.</span></li>
-    </ul>
-  </section>
+  <h2 id="news">News</h2>
+  <ul class="rows">
+    <li><span class="when">Dec 2026</span><span><em>ML-IAM v1.0</em> published in <em>Geoscientific Model Development</em>.</span></li>
+    <li><span class="when">Nov 2026</span><span>Gave an oral talk on ML-IAM at the 19th IAMC Annual Meeting in Athens.</span></li>
+    <li><span class="when">Jun 2026</span><span>Gave an oral talk on ML-IAM at the Korean Society of Climate Change Research conference (KCP special session).</span></li>
+    <li><span class="when">Mar 2026</span><span>Started my M.S. in the School of Computing at KAIST, advised by Prof. Alice Oh.</span></li>
+    <li><span class="when">Nov 2025</span><span>Harmful suicide content detection paper accepted at <em>JMIR Medical Informatics</em>.</span></li>
+    <li><span class="when">Sep 2025</span><span><em>ML-IAM</em> accepted to the Tackling Climate Change with Machine Learning workshop at NeurIPS 2025.</span></li>
+  </ul>
 
-  <section>
-    <h2>Publications</h2>
-    <ul class="pubs">
-      <li>
+  <h2 id="publications">Publications</h2>
+  <ul class="pubs">
+    <li class="pub">
+      <a class="thumb" href="https://gmd.copernicus.org/articles/19/11999/2026/" target="_blank" rel="noopener noreferrer">
+        <img src="assets/ml-iam.jpg" alt="Overview figure: ML-IAM emulates integrated assessment models in under a second">
+      </a>
+      <div>
         <a class="pub-title" href="https://gmd.copernicus.org/articles/19/11999/2026/" target="_blank" rel="noopener noreferrer">ML-IAM v1.0: emulating Integrated Assessment Models with Machine Learning</a>
-        <span class="authors"><strong>Yen Shin</strong>, Changyoon Lee, Eunsu Kim, Junho Myung, Kiwoong Park, Jiheun Ha, Min-Young Choi, Bomi Kim, Hyun W. Ka, Jung-Hun Woo, Alice Oh, and Haewon McJeon</span>
-        <span class="pub-venue">Geoscientific Model Development, 19, 11999, 2026</span>
-      </li>
-      <li>
+        <p class="authors"><strong>Yen Shin</strong>, Changyoon Lee, Eunsu Kim, Junho Myung, Kiwoong Park, Jiheun Ha, Min-Young Choi, Bomi Kim, Hyun W. Ka, Jung-Hun Woo, Alice Oh, and Haewon McJeon</p>
+        <p class="venue"><em>Geoscientific Model Development</em>, 2026</p>
+        <p class="summary">A machine learning emulator that reproduces the outputs of integrated assessment models in about a second, where the original models take minutes to hours.</p>
+        <p class="pub-links">
+          <a href="https://gmd.copernicus.org/articles/19/11999/2026/" target="_blank" rel="noopener noreferrer">Paper</a>
+          <a href="https://github.com/YenShin1891/ml-iam" target="_blank" rel="noopener noreferrer">Code</a>
+          <a href="https://neurips.cc/virtual/2025/loc/san-diego/126964" target="_blank" rel="noopener noreferrer">NeurIPS 2025 workshop poster</a>
+        </p>
+      </div>
+    </li>
+    <li class="pub">
+      <a class="thumb" href="https://doi.org/10.2196/73725" target="_blank" rel="noopener noreferrer">
+        <img src="assets/suicide-content.jpg" alt="Workflow figure: data collection, LLM pre-annotation, expert annotation, and benchmark corpus">
+      </a>
+      <div>
         <a class="pub-title" href="https://doi.org/10.2196/73725" target="_blank" rel="noopener noreferrer">Iterative Large Language Model–Guided Sampling and Expert-Annotated Benchmark Corpus for Harmful Suicide Content Detection: Development and Validation Study</a>
-        <span class="authors">Kyumin Park, Myung Jae Baik, Yeongjun Hwang, <strong>Yen Shin</strong>, Hojae Lee, Ruda Lee, Sang Min Lee, Je Young Hannah Sun, Ah Rah Lee, Si Yeun Yoon, Dong-Ho Lee, Jihyung Moon, Jinyeong Bak, Kyunghyun Cho, Jong-Woo Paik, and Sungjoon Park</span>
-        <span class="pub-venue">JMIR Medical Informatics, 14, e73725, 2026</span>
-      </li>
-    </ul>
-  </section>
+        <p class="authors">Kyumin Park, Myung Jae Baik, Yeongjun Hwang, <strong>Yen Shin</strong>, Hojae Lee, Ruda Lee, Sang Min Lee, Je Young Hannah Sun, Ah Rah Lee, Si Yeun Yoon, Dong-Ho Lee, Jihyung Moon, Jinyeong Bak, Kyunghyun Cho, Jong-Woo Paik, and Sungjoon Park</p>
+        <p class="venue"><em>JMIR Medical Informatics</em>, 2026</p>
+        <p class="summary">A benchmark corpus for detecting harmful suicide content online, sampled with LLM pre-annotation and labeled by medical experts.</p>
+        <p class="pub-links">
+          <a href="https://doi.org/10.2196/73725" target="_blank" rel="noopener noreferrer">Paper</a>
+        </p>
+      </div>
+    </li>
+  </ul>
 
-  <section>
-    <h2>Presentations</h2>
-    <ul class="rows">
-      <li><span class="when">Nov 2026</span><span>19th IAMC Annual Meeting, Athens (oral talk on ML-IAM)</span></li>
-      <li><span class="when">Jun 2026</span><span>Korean Society of Climate Change Research conference, KCP special session (oral talk on ML-IAM)</span></li>
-      <li><span class="when">Dec 2025</span><span>NeurIPS 2025 Workshop on Tackling Climate Change with Machine Learning (<a href="https://neurips.cc/virtual/2025/loc/san-diego/126964" target="_blank" rel="noopener noreferrer">poster</a>)</span></li>
-      <li><span class="when">Aug 2025</span><span>KAIST Green Growth and Sustainability Workshop (talk)</span></li>
-    </ul>
-  </section>
+  <h2 id="talks">Talks</h2>
+  <ul class="rows">
+    <li><span class="when">Nov 2026</span><span>19th IAMC Annual Meeting, Athens (oral talk on ML-IAM)</span></li>
+    <li><span class="when">Jun 2026</span><span>Korean Society of Climate Change Research conference, KCP special session (oral talk on ML-IAM)</span></li>
+    <li><span class="when">Dec 2025</span><span>NeurIPS 2025 Workshop on Tackling Climate Change with Machine Learning (poster)</span></li>
+    <li><span class="when">Aug 2025</span><span>KAIST Green Growth and Sustainability Workshop (talk)</span></li>
+  </ul>
 
-  <section>
-    <h2>Education</h2>
-    <ul class="rows wide">
-      <li><span class="when">Mar 2026 – present</span><span>KAIST, M.S. student, School of Computing (advisor: Prof. Alice Oh)</span></li>
-      <li><span class="when">Mar 2020 – Feb 2026</span><span>KAIST, B.S. in Computer Science and B.S. in Science and Technology Policy</span></li>
-    </ul>
-  </section>
+  <h2 id="education">Education</h2>
+  <ul class="rows wide">
+    <li><span class="when">Mar 2026 – present</span><span>KAIST, M.S. student, School of Computing (advisor: Prof. Alice Oh)</span></li>
+    <li><span class="when">Mar 2020 – Feb 2026</span><span>KAIST, B.S. in Computer Science and B.S. in Science and Technology Policy</span></li>
+  </ul>
 
   <footer>Last updated December 2026</footer>
 
