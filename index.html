@@ -57,7 +57,7 @@
     /* intro */
     .intro {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 14rem;
+      grid-template-columns: 14rem minmax(0, 1fr);
       gap: 3rem;
       align-items: center;
       padding: 1.5rem 0 1rem;
@@ -89,7 +89,7 @@
 
     @media (max-width: 640px) {
       .intro { grid-template-columns: 1fr; gap: 1.25rem; }
-      .intro img { width: 8.5rem; order: -1; }
+      .intro img { width: 8.5rem; }
     }
 
     /* sections */
@@ -177,6 +177,7 @@
   </nav>
 
   <header class="intro">
+    <img src="assets/profile.jpeg" alt="Portrait of Yen Shin">
     <div>
       <h1>Yen Shin <span class="ko" lang="ko">신예은</span></h1>
       <p>
@@ -197,7 +198,6 @@
         <a href="https://github.com/YenShin1891" target="_blank" rel="noopener noreferrer">GitHub</a>
       </p>
     </div>
-    <img src="assets/profile.jpeg" alt="Portrait of Yen Shin">
   </header>
 
   <h2 id="news">News</h2>
