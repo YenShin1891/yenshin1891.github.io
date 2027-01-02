@@ -102,7 +102,19 @@ async function replace() {
   } catch (e) { say('Remplacement impossible : ' + e.message); }
 }
 
+// Follow Office's theme when it reports one, otherwise the system setting.
+function applyTheme() {
+  const bg = Office.context.officeTheme && Office.context.officeTheme.bodyBackgroundColor;
+  let dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  if (/^#[0-9a-f]{6}$/i.test(bg || '')) {
+    const [r, g, b] = [1, 3, 5].map(i => parseInt(bg.slice(i, i + 2), 16));
+    dark = r + g + b < 384;
+  }
+  document.documentElement.classList.toggle('dark', dark);
+}
+
 Office.onReady(() => MathJax.startup.promise.then(() => {
+  applyTheme();
   ['tex', 'size', 'color'].forEach(id => $(id).addEventListener('input', render));
   $('tex').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); insert(); } });
   $('insert').onclick = () => insert();
